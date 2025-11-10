@@ -1,0 +1,76 @@
+<% layout("layouts/boilerplate") %>
+
+  <div class="row">
+    <div class="col-6 offset-3 pb-5"> <!-- pb-5 ensures spacing from footer -->
+      <br>
+      <h3 class="fw-bold">Edit your listing</h3>
+      <br>
+
+      <form method="post" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation"
+        enctype="multipart/form-data">
+
+        <div class="mb-3">
+          <label for="title" class="form-label fw-semibold">Title</label>
+          <input name="listing[title]" id="title" value="<%= listing.title %>" type="text" class="form-control"
+            required>
+          <div class="invalid-feedback">Please enter a title.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label fw-semibold">Description</label>
+          <textarea name="listing[description]" id="description" class="form-control"
+            required><%= listing.description %></textarea>
+          <div class="invalid-feedback">Please enter a short description.</div>
+        </div>
+
+        <div class="next card col-6 offset-3 show-card listing-card text-center">
+          <img src="<%= originalImageUrl %>" class="img-fluid mx-auto d-block rounded" alt="<%= listing.title %>">
+        </div>
+
+
+        <!-- ✅ FIXED: only this block changed -->
+        <div class="mb-3">
+          <label for="image" class="form-label fw-semibold">Upload new Image</label>
+          <!-- ⚙️ change: name must match multer, no value, not required -->
+          <input name="image" id="image" type="file" accept="image/*" class="form-control">
+          <div class="form-text">Leave empty if you don't want to change the image.</div>
+        </div>
+        <!-- ✅ END FIX -->
+
+        <div class="row">
+          <div class="mb-3 col-md-4">
+            <label for="price" class="form-label fw-semibold">Price</label>
+            <input name="listing[price]" id="price" value="<%= listing.price %>" type="number" class="form-control"
+              required>
+            <div class="invalid-feedback">Please enter a price.</div>
+          </div>
+
+          <div class="mb-3 col-md-8">
+            <label for="country" class="form-label fw-semibold">Country</label>
+            <input name="listing[country]" id="country" value="<%= listing.country %>" type="text" class="form-control"
+              required>
+            <div class="invalid-feedback">Please enter a country.</div>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="location" class="form-label fw-semibold">Location</label>
+          <input name="listing[location]" id="location" value="<%= listing.location %>" type="text" class="form-control"
+            required>
+          <div class="invalid-feedback">Please enter a location.</div>
+        </div>
+
+        <br>
+        <!-- Centered Edit button same as Show page -->
+        <div>
+          <button class="btn edit-btn px-5">Edit</button>
+        </div>
+
+      </form>
+      <br>
+      <br>
+      <br>
+    </div>
+  </div>
+
+  <script src="/js/script.js"></script>

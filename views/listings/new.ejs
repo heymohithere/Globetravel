@@ -1,0 +1,83 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="row">
+  <div class="col-6 offset-3">
+    <br>
+    <h3 class="fw-bold">Create a new listing</h3>
+    <br>
+
+    <!-- ✅ Important: enctype is multipart/form-data -->
+    <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+      
+      <!-- Title -->
+      <div class="mb-3">
+        <label for="title" class="form-label fw-semibold">Title</label>
+        <input name="listing[title]" id="title" placeholder="Enter title" type="text" class="form-control" required>
+        <div class="invalid-feedback">Please enter a title.</div>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label for="description" class="form-label fw-semibold">Description</label>
+        <textarea name="listing[description]" id="description" class="form-control" placeholder="Enter description" required></textarea>
+        <div class="invalid-feedback">Please enter a short description.</div>
+      </div>
+
+      <!-- Image Upload -->
+      <div class="mb-3">
+        <label for="image" class="form-label fw-semibold">Upload Image</label>
+        <!-- ✅ Must match multer field in route: upload.single("image") -->
+        <input 
+          name="image" 
+          id="image" 
+          type="file" 
+          accept="image/*" 
+          class="form-control" 
+          required
+        >
+        <div class="form-text text-muted">Accepted formats: JPG, PNG</div>
+        <div class="invalid-feedback">Please upload an image file.</div>
+      </div>
+
+      <div class="row">
+        <!-- Price -->
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label fw-semibold">Price</label>
+          <input 
+            name="listing[price]" 
+            id="price"
+            type="number" 
+            class="form-control" 
+            placeholder="Enter the price" 
+            required 
+            min="0" 
+            step="1"
+            onkeydown="return event.key !== 'e' && event.key !== 'E' && event.key !== '+' && event.key !== '-'"
+          >
+          <div class="invalid-feedback">Please enter a price.</div>
+        </div>
+
+        <!-- Country -->
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label fw-semibold">Country</label>
+          <input name="listing[country]" id="country" placeholder="Enter country" type="text" class="form-control" required>
+          <div class="invalid-feedback">Please enter a country.</div>
+        </div>
+      </div>
+
+      <!-- Location -->
+      <div class="mb-3">
+        <label for="location" class="form-label fw-semibold">Location</label>
+        <input name="listing[location]" id="location" placeholder="Enter the location" type="text" class="form-control" required>
+        <div class="invalid-feedback">Please enter a location.</div>
+      </div> 
+      
+      <br>    
+      <div>
+        <button class="btn btn-primary px-5 fw-semibold edit-btn">Add Listing</button>
+      </div>
+    </form>
+    
+    <br><br><br>
+  </div>
+</div>
